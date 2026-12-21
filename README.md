@@ -212,6 +212,26 @@ ls -lh "$BACKUP"
 
 This procedure restores only the MediaWiki database.
 
+List available database backups:
+
+```bash
+ls -lh backups/
+```
+
+Select the backup to restore. Replace the example filename with an existing backup:
+
+```bash
+BACKUP="backups/mediawiki-2026-09-12-1939.sql"
+```
+
+Verify that the backup exists, is readable and is not empty:
+
+```bash
+test -f "$BACKUP" && test -r "$BACKUP" && test -s "$BACKUP" && echo "Backup file is ready"
+```
+
+Proceed only if the verification succeeds.
+
 Stop MediaWiki before restoring the database:
 ```bash
 sudo docker compose stop wiki
